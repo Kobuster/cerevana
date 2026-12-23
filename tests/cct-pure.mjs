@@ -32,6 +32,23 @@ assert(getExpectedAnswer(3, 5, 'unknown-mode') === 8, 'getExpectedAnswer: unknow
   assert(seen.size === 9, 'randomDigit: all 9 digits reachable over 5000 draws')
 }
 
+// --- randomDigit(previous): never repeats, the other 8 equally likely ---
+{
+  let ok = true
+  let even = true
+  for (let prev = 1; prev <= 9; prev++) {
+    const counts = Array(10).fill(0)
+    for (let i = 0; i < 8000; i++) {
+      const d = randomDigit(prev)
+      if (!Number.isInteger(d) || d < 1 || d > 9 || d === prev) ok = false
+      counts[d]++
+    }
+    for (let d = 1; d <= 9; d++) if (d !== prev && (counts[d] < 800 || counts[d] > 1200)) even = false
+  }
+  assert(ok, 'randomDigit: never the previous digit, always in [1,9]')
+  assert(even, 'randomDigit: the 8 other digits are equally likely')
+}
+
 // --- isCorrectAnswer: exact-string validation, no numeric coercion ---
 assert(isCorrectAnswer(8, '8') === true, 'isCorrectAnswer: exact string match')
 assert(isCorrectAnswer(8, ' 8 ') === true, 'isCorrectAnswer: trims whitespace')

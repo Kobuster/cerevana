@@ -95,7 +95,7 @@ function tick() {
   // user is never given time to answer
   if (checkEnd()) return
 
-  const digit = randomDigit()
+  const digit = randomDigit(session.numbers.at(-1))
   session.numbers.push(digit)
   cctAudio.playDigit(digit)
 

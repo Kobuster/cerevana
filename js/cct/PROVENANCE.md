@@ -28,7 +28,8 @@ unchanged **except one Cerevana change**: upstream clamps the interval's
 ceiling to `startingInterval` itself, so a session that starts with
 wrong answers has nowhere to go - it's already at the ceiling. Cerevana
 adds a separate `maximumInterval` setting so the interval can still
-visibly rise above the starting pace on a bad streak), `migrations/`
+visibly rise above the starting pace on a bad streak; and in this fork
+`randomDigit` never returns the previous digit again), `migrations/`
 (settings versioning, mirrors `js/quadbox/engine/migrations/`).
 
 **Original Cerevana:** `settings.js`, `game.js`, `audio.js`,

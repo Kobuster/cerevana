@@ -17,7 +17,14 @@
  * interval can still visibly rise above the starting pace.
  */
 
-export const randomDigit = () => Math.floor(Math.random() * 9) + 1
+// 1-9, never the same as `previous` (a repeat looks and sounds like nothing
+// happened). With a previous digit: draw from the 8 others, all equally
+// likely, by skipping over it. Upstream draws independently.
+export const randomDigit = (previous = null) => {
+  if (previous === null) return Math.floor(Math.random() * 9) + 1
+  const n = Math.floor(Math.random() * 8) + 1
+  return n >= previous ? n + 1 : n
+}
 
 export const getExpectedAnswer = (a, b, mode = 'addition') => {
   switch (mode) {
